@@ -1,0 +1,46 @@
+name: CI
+
+# A release pushes its formula straight to main, so main is where it is tested.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      # Checks this commit out as the tap kryptamine/tap.
+      - uses: Homebrew/actions/setup-homebrew@90345081ed2e15d9782d3fb39f7d70ed114791ef # 2026.12.28.1
+      - run: brew test-bot --only-tap-syntax
+      - name: Install and test every formula
+        run: |
+          brew trust kryptamine/tap
+          cd "$(brew --repository kryptamine/tap)"
+          for file in Formula/*.rb; do
+            [ -e "$file" ] || continue
+            formula=kryptamine/tap/$(basename "$file" .rb)
+            brew install "$formula"
+            brew test "$formula"
+          done
+
+  # The one check the ruleset requires. Without always() a failed dependency
+  # would skip it, and a skipped check passes.
+  ci:
+    if: always()
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.test.result }}" = success
