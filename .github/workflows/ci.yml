@@ -18,14 +18,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Intel: the arm64 macOS pool runs out, and GitHub drops the job.
-        os: [macos-26-intel, ubuntu-latest, ubuntu-24.04-arm]
+        # macOS only on main, so it holds no pull request. On Intel: the arm64
+        # pool runs out, and GitHub drops the job.
+        os: ${{ fromJSON(github.event_name == 'push' && '["ubuntu-latest", "ubuntu-24.04-arm", "macos-26-intel"]' || '["ubuntu-latest", "ubuntu-24.04-arm"]') }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       # Checks this commit out as the tap kryptamine/tap.
       - uses: Homebrew/actions/setup-homebrew@90345081ed2e15d9782d3fb39f7d70ed114791ef # 2026.12.28.1
-      - run: brew test-bot --only-tap-syntax
+      # Linux only: it reads the formulae for every OS, and hangs on Intel macOS.
+      - if: runner.os == 'Linux'
+        run: brew test-bot --only-tap-syntax
       - name: Install and test every formula
         run: |
           brew trust kryptamine/tap
