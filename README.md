@@ -1,26 +1,26 @@
 # homebrew-tap
 
-The official [Homebrew](https://brew.sh) tap for [Postal](https://postalmail.dev), a keyboard-driven mail client for the terminal. It works on macOS and Linux.
+[Homebrew](https://brew.sh) formulae by [kryptamine](https://github.com/kryptamine), for macOS and Linux.
 
-## Install
+| Formula | What it is | Install |
+| --- | --- | --- |
+| [postal](https://github.com/kryptamine/postal) | A keyboard-driven mail client for the terminal | `brew install kryptamine/tap/postal` |
+
+## Upgrade and uninstall
 
 ```sh
-brew install kryptamine/tap/postal
+brew update && brew upgrade <formula>
+brew uninstall <formula>
 ```
 
-## Upgrade
+Or, in a `Brewfile`:
 
-```sh
-brew update && brew upgrade postal
-```
-
-## Uninstall
-
-```sh
-brew uninstall postal
-brew untap kryptamine/tap
+```ruby
+brew "kryptamine/tap/<formula>", trusted: true
 ```
 
 ## Issues
 
-The release workflow of [kryptamine/postal](https://github.com/kryptamine/postal) writes the formula, so a change made here is overwritten. Report a problem in [its issues](https://github.com/kryptamine/postal/issues).
+Report a problem in the repository of the formula's project, linked above.
+
+The release workflow of each project writes its formula, so an edit made here is overwritten by the next release.
