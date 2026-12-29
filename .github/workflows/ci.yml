@@ -31,7 +31,6 @@ jobs:
           brew trust kryptamine/tap
           cd "$(brew --repository kryptamine/tap)"
           for file in Formula/*.rb; do
-            [ -e "$file" ] || continue
             formula=kryptamine/tap/$(basename "$file" .rb)
             brew install "$formula"
             brew test "$formula"
