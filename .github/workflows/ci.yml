@@ -18,7 +18,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26, ubuntu-latest, ubuntu-24.04-arm]
+        # Intel: the arm64 macOS pool runs out, and GitHub drops the job.
+        os: [macos-26-intel, ubuntu-latest, ubuntu-24.04-arm]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
