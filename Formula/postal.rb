@@ -6,23 +6,23 @@ class Postal < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/kryptamine/postal/releases/download/v0.28.1/postal-aarch64-apple-darwin.tar.gz"
-      sha256 "a8a538448c4637bd00e3947ae787578e6a0081533f46b745d6803a4bf7664802"
+      url "https://github.com/kryptamine/postal/releases/download/v0.29.0/postal-aarch64-apple-darwin.tar.gz"
+      sha256 "d1a0a773ff754b7471491eeaefade1a4b3baa2f89ff462a3a721ace283aa0fc3"
     end
     on_intel do
-      url "https://github.com/kryptamine/postal/releases/download/v0.28.1/postal-x86_64-apple-darwin.tar.gz"
-      sha256 "78868737f12903625d6b1547fa4cc293cd6eadc9c376fc034e5a2f08746bcbde"
+      url "https://github.com/kryptamine/postal/releases/download/v0.29.0/postal-x86_64-apple-darwin.tar.gz"
+      sha256 "946bb6b498b3ee921f143ad9e3e3d0c6d95458a90ca0e81bed6d4a2fea4809b4"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/kryptamine/postal/releases/download/v0.28.1/postal-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "12b4490845de62a44afe1bbb532eac52498b1da3e0ba047168c8509b4d94dc5b"
+      url "https://github.com/kryptamine/postal/releases/download/v0.29.0/postal-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "ece348eff8ba446e37f42e495faf77063653c5d08598c13b57552a4736f6b333"
     end
     on_intel do
-      url "https://github.com/kryptamine/postal/releases/download/v0.28.1/postal-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "fe55b1af2f0e78d5f8358a8b90007598a449892448fe6c336e7eaf2af69341af"
+      url "https://github.com/kryptamine/postal/releases/download/v0.29.0/postal-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "4bec16a98a61298fe271d0f689b1a3d6534d1e533f2ac9d46bdc1858af6b170b"
     end
   end
 
